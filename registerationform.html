@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Registration</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    #sideNav {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      background-color: #343a40;
+      overflow-x: hidden;
+      transition: 0.3s;
+      padding-top: 60px;
+    }
+
+    #sideNav a {
+      padding: 10px 30px;
+      text-decoration: none;
+      font-size: 18px;
+      color: #f8f9fa;
+      display: block;
+      transition: 0.2s;
+    }
+
+    #sideNav a:hover {
+      background-color: #495057;
+    }
+
+    #menuBtn {
+      font-size: 30px;
+      cursor: pointer;
+      color: #343a40;
+      margin-left: 20px;
+    }
+
+    .form-container {
+      max-width: 500px;
+      margin: 50px auto;
+    }
+
+    #strengthMessage {
+      font-size: 0.9em;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hamburger Menu Icon -->
+  <span id="menuBtn" onclick="openNav()">☰ Menu</span>
+
+  <!-- Side Navigation -->
+  <div id="sideNav">
+    <a href="javascript:void(0)" onclick="closeNav()">✖ Close</a>
+    <a href="#">Home</a>
+    <a href="#">Register</a>
+  </div>
+
+  <!-- Registration Form -->
+  <div class="container form-container">
+    <h2 class="text-center mb-4">User Registration</h2>
+    <form id="registrationForm" novalidate>
+      <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input type="text" class="form-control" id="username" required minlength="3">
+        <div class="invalid-feedback">Username must be at least 3 characters long.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email address</label>
+        <input type="email" class="form-control" id="email" required>
+        <div class="invalid-feedback">Enter a valid email address.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="phone" class="form-label">Phone Number</label>
+        <input type="tel" class="form-control" id="phone" required pattern="\d{10}">
+        <div class="invalid-feedback">Phone number must be exactly 10 digits.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" required minlength="6">
+        <div id="strengthMessage"></div>
+        <div class="invalid-feedback">Password must be at least 6 characters long.</div>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">Register</button>
+    </form>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // Side Navigation
+    function openNav() {
+      document.getElementById("sideNav").style.width = "250px";
+    }
+
+    function closeNav() {
+      document.getElementById("sideNav").style.width = "0";
+    }
+
+    // Password Strength Meter
+    document.getElementById('password').addEventListener('input', function () {
+      const pwd = this.value;
+      const msg = document.getElementById('strengthMessage');
+      let strength = "Weak";
+      let color = "red";
+
+      if (pwd.length >= 6) {
+        const hasUpper = /[A-Z]/.test(pwd);
+        const hasLower = /[a-z]/.test(pwd);
+        const hasNumber = /[0-9]/.test(pwd);
+        const hasSpecial = /[\W_]/.test(pwd);
+        const passedChecks = [hasUpper, hasLower, hasNumber, hasSpecial].filter(Boolean).length;
+
+        if (passedChecks >= 3 && pwd.length >= 8) {
+          strength = "Strong";
+          color = "green";
+        } else if (passedChecks >= 2) {
+          strength = "Medium";
+          color = "orange";
+        }
+      }
+
+      msg.textContent = `Strength: ${strength}`;
+      msg.style.color = color;
+    });
+
+    // Form Validation
+    document.getElementById('registrationForm').addEventListener('submit', function (e) {
+      e.preventDefault(); // Prevent default form submission
+
+      const form = this;
+      let isValid = true;
+
+      const inputs = form.querySelectorAll('input');
+      inputs.forEach(input => {
+        if (!input.checkValidity()) {
+          input.classList.add('is-invalid');
+          isValid = false;
+        } else {
+          input.classList.remove('is-invalid');
+          input.classList.add('is-valid');
+        }
+      });
+
+      if (isValid) {
+        alert('Registration successful!');
+        form.reset();
+        document.getElementById('strengthMessage').textContent = '';
+        inputs.forEach(input => input.classList.remove('is-valid'));
+      }
+    });
+  </script>
+
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
